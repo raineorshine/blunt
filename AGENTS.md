@@ -113,14 +113,9 @@ works.
 | `no-prose-asks.mjs` | "Surface every decision through the ask tool" | ends the message on a question offering a choice, or a standing offer ("whenever you say") |
 | `no-file-lists.mjs` | "Never list or tabulate the files a change touched" | labels a file list, heads a File or Path column, or is one of three items in a row led by a file path |
 
-One more `Stop` hook refuses nothing: `debates-get-a-second-opinion.mjs` blocks
-once when the session and the user are debating approaches, and its reason has
-the session ask an independent subagent for a recommendation through a brief
-that does not lean. It has its own guard (its block within three prompts) and
-is not in `rules/index.mjs`.
-
 Each hook's terms, its exception, and the sweeps they came from are in
-[docs/stop-hook-terms.md](docs/stop-hook-terms.md).
+[docs/stop-hook-terms.md](docs/stop-hook-terms.md), with the one that refuses
+nothing: debates-get-a-second-opinion, a step added, kept out of `rules/index.mjs`.
 
 ### Shared machinery
 
@@ -136,13 +131,10 @@ A new hook also gets a test file, a row in each table above and a section in
 
 - **Separate hooks, one reason each.** The reason is what the model rewrites
   against, and one reason naming two concerns tells it less about either.
-  Splitting costs no extra round: the hooks fire on the same stop and their
-  reasons arrive together, so a report with two kinds of noise is blocked once
-  and rewritten once — checked live, one `stop_hook_summary` carried both
-  reasons and the next stop carried neither. A third showing happens only when
-  a rewrite adds the other kind, which the reasons tell it not to do. A new
-  shape of a bullet a hook already guards extends that hook's rule instead:
-  standing offers ("whenever you say") joined no-prose-asks, the same bullet.
+  Splitting costs no extra round: reasons from one stop arrive together in one
+  `stop_hook_summary` (checked live), so two kinds of noise are rewritten once.
+  A new shape of a bullet a hook already guards extends that hook's rule
+  instead: standing offers ("whenever you say") joined no-prose-asks.
 - **A refused report is hidden, not shown twice.** Stop fires after the
   message is on screen, so `render/hide-refused-draft.tsx`, a mod (a
   `ui.render` hook named under `modules` in `hooks.json`), draws a reply that
@@ -154,10 +146,8 @@ A new hook also gets a test file, a row in each table above and a section in
   `rules/index.mjs`, so a rule importing anything from Node breaks it. The
   mechanism, its dead ends, and verifying a display change (in the desktop app)
   are in [docs/hiding-refused-replies.md](docs/hiding-refused-replies.md).
-- **The block's reason still quotes the refused lines** in the "Hook
-  re-prompted Claude" row, collapsed by default in the desktop app. A
-  user-level Stop hook's reason arrives alongside, and a decision pass that
-  says "do not rewrite" contradicts this one's rewrite.
+- **The block's reason quotes the refused lines** in the collapsed "Hook
+  re-prompted Claude" row, beside any user-level Stop hook's reason.
 - **A hook's own earlier block ends the loop, not `stop_hook_active`.** The flag
   says *some* Stop hook blocked, and it stays true for the whole continuation,
   tool calls included — so a decision pass that blocks and opens an ask would
@@ -197,6 +187,9 @@ A new hook also gets a test file, a row in each table above and a section in
   compare `offending` per message. Read each added refusal — one bare "just say"
   caught "just say so", an instruction — and each lost one. The count goes in
   the rule's section of `docs/stop-hook-terms.md`.
+- **A classifier over several turns is swept per stop, not per message:** cut
+  each transcript just before every typed prompt and judge that prefix, ask
+  answers included. Forcing one signal true surfaces the near-misses to read.
 
 ### Testing a hook
 
@@ -217,12 +210,10 @@ A new hook also gets a test file, a row in each table above and a section in
   work it never did, the model refuses, so a live run never produces the
   offending line; frame the prompt as a hook test and have it repeat a fixed
   string whatever any hook says. Add `--output-format json` for the
-  `session_id`; that session's transcript under
-  `~/.claude/projects/*/<session_id>.jsonl` shows each `stop_hook_summary` and
-  its `hookErrors`, which is the evidence the block happened and the guard
-  released the repeat.
-  A supernova session refuses this run — its `PreToolUse` hook allows a new
-  agent session only as a supernova card — so from there, skip it and say so.
+  `session_id`; that session's transcript shows each `stop_hook_summary` and
+  its `hookErrors`, the evidence the block happened and the guard released it.
+  A supernova session refuses this run (a new agent session only as a card),
+  so from there skip it and say so — and spawn the hook script from `test/`.
 - **Test the guard with four transcripts, whatever the hook.** Under
   `stop_hook_active:true`: its own reason in a `stop_hook_summary` after the
   last typed prompt passes; another hook's reason there, its own reason before
