@@ -43,6 +43,10 @@
           {
             "type": "command",
             "command": "env -u NODE_USE_SYSTEM_CA node \"${CLAUDE_PLUGIN_ROOT}/hooks/Stop/no-file-lists.mjs\""
+          },
+          {
+            "type": "command",
+            "command": "env -u NODE_USE_SYSTEM_CA node \"${CLAUDE_PLUGIN_ROOT}/hooks/Stop/debates-get-a-second-opinion.mjs\""
           }
         ]
       }

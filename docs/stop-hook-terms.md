@@ -104,3 +104,35 @@ them, is in [AGENTS.md](../AGENTS.md#stop-hooks).
 - **At the first cut it refused 19 of 1,855 reports,** each a list of files —
   changed, reworded, or proposed in a docs reorganisation. Subagent transcripts
   were left out of the sweep: a Stop hook never sees them.
+
+#### debates-get-a-second-opinion
+
+- **It refuses no text; it adds a step.** When the session and the user are
+  debating approaches, it blocks the stop once with a reason telling the
+  session to put the question to an independent subagent (the Agent tool), in
+  a brief that does not lean, and to lead its reply with that recommendation.
+  A hook cannot launch the subagent itself. It is not in `rules/index.mjs`, so
+  the reply it stops is not hidden. A supernova session argued its own fix
+  design against the user's for several turns, until the user had it hand the
+  discussion to a subagent; this makes that step automatic.
+- **A debate needs three signals, in `lib/debate.mjs`.** An assistant turn
+  took a position or set approaches side by side ("I'd go with", "option A",
+  "trade-off", an ask's options); one of the last two user turns countered it
+  ("why not", "what about", "I'd rather", "instead of", "not convinced");
+  and the message now stopping still argues ("I still think", "the downside
+  of", "whereas"). A single options table has no counter, and a reply that
+  concedes and builds no longer argues, so both pass. A counter typed into an
+  ask's answer counts: here every decision goes through the ask tool.
+- **Deterministic, not a model call.** A Haiku classifier through `claude -p`
+  would read intent better, but it costs seconds per stop, starts a nested
+  agent session (a supernova session refuses one), and cannot be pinned by a
+  fixture. A false positive costs one subagent run.
+- **Once per debate.** It skips when its own block is in a
+  `stop_hook_summary` within the last three typed prompts, which also ends the
+  loop under `stop_hook_active`, and when the turn already called the Agent
+  tool.
+- **At the first cut it fired on 0 of 1,909 past stops.** The corpus holds few
+  debates: the three stops with a position and a counter all ended on a
+  concession or on other work, and rightly passed. Its recall rests on the
+  fixtures in `test/debate.test.mjs` until real debates show up; add each one
+  it misses there.

@@ -14,6 +14,7 @@ one file of injected guidelines; everything else is packaging.
 | `plugins/blunt/hooks/Stop/no-label-leads.mjs` | `Stop` hook that refuses a bold lead posing a question |
 | `plugins/blunt/hooks/Stop/no-prose-asks.mjs` | `Stop` hook that refuses a decision asked in prose instead of the ask tool |
 | `plugins/blunt/hooks/Stop/no-file-lists.mjs` | `Stop` hook that refuses a list of the files a change touched |
+| `plugins/blunt/hooks/Stop/debates-get-a-second-opinion.mjs` | `Stop` hook that has a debate between approaches put to an independent subagent; its classifier is `hooks/lib/debate.mjs` |
 | `plugins/blunt/hooks/PostToolUse/answer-questions-in-asks.mjs` | `PostToolUse` hook that flags a question typed into an ask's answer as one to answer |
 | `plugins/blunt/hooks/lib/asked-back.mjs` | finds those questions in an ask's result, for that hook and the `Stop` rewrites |
 | `plugins/blunt/hooks/rules/` | each `Stop` hook's terms, exception and reason, with no Node imports so the mod can load them |
@@ -111,6 +112,12 @@ works.
 | `no-label-leads.mjs` | "The bold lead states the line's content, never labels it" | leads with a bold question |
 | `no-prose-asks.mjs` | "Surface every decision through the ask tool" | ends the message on a question offering a choice, or a standing offer ("whenever you say") |
 | `no-file-lists.mjs` | "Never list or tabulate the files a change touched" | labels a file list, heads a File or Path column, or is one of three items in a row led by a file path |
+
+One more `Stop` hook refuses nothing: `debates-get-a-second-opinion.mjs` blocks
+once when the session and the user are debating approaches, and its reason has
+the session ask an independent subagent for a recommendation through a brief
+that does not lean. It has its own guard (its block within three prompts) and
+is not in `rules/index.mjs`.
 
 Each hook's terms, its exception, and the sweeps they came from are in
 [docs/stop-hook-terms.md](docs/stop-hook-terms.md).
