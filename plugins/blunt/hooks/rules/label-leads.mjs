@@ -11,7 +11,7 @@
 // landed is the report." blocks too. Coarse on purpose — a "has a verb" escape
 // would have let all the observed cases through, since "Where it goes" has one
 // — and the way past is a one-word rephrase: "The report is what landed."
-// A colon is not the test either; "Note:" and "Root cause:" are left alone.
+// A colon is not the test either; "Root cause:" is left alone.
 //
 // Only a lead counts: a bold span at the start of a line, after any list
 // marker. Code fences and quoted lines are skipped, and a span opened inside a

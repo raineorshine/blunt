@@ -88,6 +88,10 @@ This is it. Injected into every session:
     standalone statement dense enough to read alone: "**Replies cannot be routed
     back to an existing desktop session.**", not "**Why the desktop path was
     dropped:**".
+  * An aside takes a bold lead stating its content like any other line —
+    "**Nothing uses it yet.**", never a "Note:" label or a preamble like "Two
+    things worth knowing:" or "A few things to flag:". The bullets count
+    themselves.
 * An action the user must take leads its bullet in bold, never buried
   mid-paragraph — "**Open a new chat with No folder, then come back.** The
   watcher is armed and captures the instant a No-folder composer is focused.",
@@ -95,8 +99,6 @@ This is it. Injected into every session:
 * A command for the user to run goes in its own shell-tagged fence — a ```bash
   block is clickable; inline backticks and untagged fences are not. One command
   per block, no `$` prefix, no output pasted in.
-* Lead an aside with "Note:" — not "Two things worth knowing:" or "A few things
-  to flag:". The bullets count themselves.
 * Close with a "Ready to …" line only when the next action is the user's — name
   the exact step and what it will show: "Ready for you to press Cmd + Shift + U
   so I can see if the handler was added successfully.", not "Ready for your
