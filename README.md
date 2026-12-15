@@ -88,10 +88,6 @@ This is it. Injected into every session:
     standalone statement dense enough to read alone: "**Replies cannot be routed
     back to an existing desktop session.**", not "**Why the desktop path was
     dropped:**".
-  * An aside takes a bold lead stating its content like any other line —
-    "**Nothing uses it yet.**", never a "Note:" label or a preamble like "Two
-    things worth knowing:" or "A few things to flag:". The bullets count
-    themselves.
 * An action the user must take leads its bullet in bold, never buried
   mid-paragraph — "**Open a new chat with No folder, then come back.** The
   watcher is armed and captures the instant a No-folder composer is focused.",
