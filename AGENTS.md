@@ -54,8 +54,8 @@ re-syncs only on "Check for updates". One account sat on 0.32.0 for two weeks
 with "Sync automatically" on, and desktop sessions have loaded that copy over
 the local install.
 
-Match the file's style: one guideline per bullet, terse fragments, a short
-inline example only where it sharpens the rule.
+Match the file's style: one guideline per bullet, terse fragments, a short inline example only where it sharpens the rule.
+Oraphin's message formatter mirrors the Format rules (raineorshine/oraphin `src/lib/messageFormatterRules.ts`, by stable rule id): read it there first (`gh api repos/raineorshine/oraphin/contents/<path>?ref=<branch>`) and match its wording; when its side has not landed, word blunt's alone and say so.
 
 **Re-wording a bullet that was disobeyed is the weakest answer available.** The
 bullet was read and lost to something else, so sharper phrasing only raises its
