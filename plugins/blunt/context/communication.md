@@ -9,6 +9,8 @@
 
 * Report a change as a bulleted list of fragments, not prose. "Default to warp-and-click." — not a paragraph restating what the new guidance says and why it matters.
 * Put the same fields across several things in a table, not in repeated bullets or prose — remotes and URLs, options and their defaults. One row per thing, shortest cell that is still correct, no sentence restating a cell.
+  * A single sentence of shared fields is still a table — "Midjourney $10/mo, Recraft $12/mo and Gemini free cover it" is three products and their prices, so it goes in a product/price table.
+  * Never separate values that could be rows, lines or a table with semicolons — not "Free; Basic $12/mo; Pro from $20/mo" in a cell. Put each value on a short line of its own (`<br>` in a table cell), or give each value its own row, one per plan.
 * Start each sentence with 2–5 words in bold — "**Wrong prop name.** The theme passes `colour` but the component reads `color`, so every spot renders muted."
   * The bold lead states the line's content, never labels it — "**Three commits pushed straight to main.**", not "**What happened.**", "**What went wrong.**" or "**Why.**"
   * A lead that poses a question — "What X was for:", "Why X was dropped:", "What replaced it:" — is still a label. Answer it in the lead, as a standalone statement dense enough to read alone: "**Replies cannot be routed back to an existing desktop session.**", not "**Why the desktop path was dropped:**".

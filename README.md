@@ -78,6 +78,13 @@ This is it. Injected into every session:
 * Put the same fields across several things in a table, not in repeated bullets
   or prose — remotes and URLs, options and their defaults. One row per thing,
   shortest cell that is still correct, no sentence restating a cell.
+  * A single sentence of shared fields is still a table — "Midjourney $10/mo,
+    Recraft $12/mo and Gemini free cover it" is three products and their prices,
+    so it goes in a product/price table.
+  * Never separate values that could be rows, lines or a table with semicolons —
+    not "Free; Basic $12/mo; Pro from $20/mo" in a cell. Put each value on a
+    short line of its own (`<br>` in a table cell), or give each value its own
+    row, one per plan.
 * Start each sentence with 2–5 words in bold — "**Wrong prop name.** The theme
   passes `colour` but the component reads `color`, so every spot renders muted."
   * The bold lead states the line's content, never labels it — "**Three commits
