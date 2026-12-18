@@ -3,17 +3,27 @@
 Claude Code plugins for blunt, low-noise agent behavior. The whole product is
 one file of injected guidelines; everything else is packaging.
 
+**Blunt steers; it does not format.** Oraphin's message formatter
+(raineorshine/oraphin `src/lib/messageFormatterRules.ts`) rewrites every final
+message for display — bold leads, bullets, tables, dropping git housekeeping,
+passing checks and file lists — so blunt carries only what a rewrite of the
+finished message cannot do: what the agent does, and what it puts in front of
+the user to decide. That means the ask tool and how an ask is built, answering
+a question typed into an ask, spawning a chip for a side finding, not
+re-explaining what was agreed, and getting a debate a second opinion. A rule
+about shape, order or what to drop belongs to the formatter, not here, and no
+Stop hook refuses a message over formatting: it cost a turn to rewrite what the
+formatter rewrites anyway (user, 2026-12-18). Oraphin keeps a frozen copy of the
+old guidelines as a baseline (`src/lib/bluntContext.ts`), so a change here
+needs nothing there.
+
 ## Layout
 
 | path | what |
 |---|---|
 | `plugins/blunt/context/communication.md` | the guidelines — the actual product |
 | `plugins/blunt/hooks/hooks.json` | `SessionStart` hook that cats them into context, the `PostToolUse` hook and the `Stop` hooks below |
-| `plugins/blunt/hooks/Stop/no-git-noise.mjs` | `Stop` hook that refuses a report narrating git mechanics |
-| `plugins/blunt/hooks/Stop/no-check-noise.mjs` | `Stop` hook that refuses a report narrating checks that passed |
-| `plugins/blunt/hooks/Stop/no-label-leads.mjs` | `Stop` hook that refuses a bold lead posing a question |
 | `plugins/blunt/hooks/Stop/no-prose-asks.mjs` | `Stop` hook that refuses a decision asked in prose instead of the ask tool |
-| `plugins/blunt/hooks/Stop/no-file-lists.mjs` | `Stop` hook that refuses a list of the files a change touched |
 | `plugins/blunt/hooks/Stop/debates-get-a-second-opinion.mjs` | `Stop` hook that has a debate between approaches put to an independent subagent; its classifier is `hooks/lib/debate.mjs` |
 | `plugins/blunt/hooks/PostToolUse/answer-questions-in-asks.mjs` | `PostToolUse` hook that flags a question typed into an ask's answer as one to answer |
 | `plugins/blunt/hooks/lib/asked-back.mjs` | finds those questions in an ask's result, for that hook and the `Stop` rewrites |
@@ -27,7 +37,7 @@ one file of injected guidelines; everything else is packaging.
 | `.claude/skills/` | `/update` edits the guidelines, `/ship` releases, `/ship-at-end` does both |
 
 A hook script lives at `hooks/<Event>/<what-it-enforces>.mjs` — named for the
-behavior it guards, not for the mechanism (`no-git-noise`, not `report-check`).
+behavior it guards, not for the mechanism (`no-prose-asks`, not `report-check`).
 
 ## Editing the guidelines
 
@@ -55,7 +65,6 @@ with "Sync automatically" on, and desktop sessions have loaded that copy over
 the local install.
 
 Match the file's style: one guideline per bullet, terse fragments, a short inline example only where it sharpens the rule.
-Oraphin's message formatter mirrors the Format rules (raineorshine/oraphin `src/lib/messageFormatterRules.ts`, by stable rule id): read it there first (`gh api repos/raineorshine/oraphin/contents/<path>?ref=<branch>`) and match its wording; when its side has not landed, word blunt's alone and say so.
 
 **Re-wording a bullet that was disobeyed is the weakest answer available.** The
 bullet was read and lost to something else, so sharper phrasing only raises its
@@ -96,22 +105,18 @@ A session that sat while `main` moved on conflicts in `communication.md`,
 
 ## Stop hooks
 
-Everything in `communication.md` is prose a model weighs. Five bullets are also
+Everything in `communication.md` is prose a model weighs. One bullet is also
 enforced: a `Stop` hook reads the last assistant message when the session stops,
 and exits 2 — which returns the reason as feedback and gets the message
 rewritten — when a line breaks the bullet. Injected wording did not hold the
-first of them: the git-mechanics bullet had been in the file for five releases,
+first hook blunt had, since removed with the other formatting hooks: the git-mechanics bullet had been in the file for five releases,
 worded and re-worded, and was still being disobeyed in the middle of otherwise
 obedient reports. A hook does not weigh anything, which is the whole of why it
 works.
 
 | hook | guards the bullet | refuses a line that |
 |---|---|---|
-| `no-git-noise.mjs` | "Handle fetch, rebase, pull and merge silently" | names git mechanics that went as planned |
-| `no-check-noise.mjs` | "Report a check only when it failed" | narrates checks that passed |
-| `no-label-leads.mjs` | "The bold lead states the line's content, never labels it" | leads with a bold question |
 | `no-prose-asks.mjs` | "Surface every decision through the ask tool" | ends the message on a question offering a choice, or a standing offer ("whenever you say") |
-| `no-file-lists.mjs` | "Never list or tabulate the files a change touched" | labels a file list, heads a File or Path column, or is one of three items in a row led by a file path |
 
 Each hook's terms, its exception, and the sweeps they came from are in
 [docs/stop-hook-terms.md](docs/stop-hook-terms.md), with the one that refuses
@@ -159,7 +164,7 @@ A new hook also gets a test file, a row in each table above and a section in
   quoting the reason, carries the same string. Each guard matches its own
   reason only, so no hook's block waves another's check through. Verified with
   `claude -p --settings <file>` adding a Stop hook that blocks once:
-  no-git-noise then blocks under the flag, and an identical rewrite goes
+  no-git-noise (since removed) then blocked under the flag, and an identical rewrite goes
   through.
 - **The message judged is the input's `last_assistant_message`;** the
   transcript, its fallback, lagged the stop in 10 of 312 past blocks.
@@ -247,9 +252,8 @@ the ask's layout or how the desktop app draws it.
 
 ## Testing your own output
 
-The guidelines are injected into your session too. When they are active, they
-govern the last message before control returns to the user — not your
-narration between tool calls, which stays fully detailed.
+The guidelines are injected into your session too, and steer your own asks and
+reports while they are active.
 
 What the `SessionStart` hook injects is the **installed** plugin's copy, not the
 working tree's. A bullet you just wrote is missing from it, and bullets you have
