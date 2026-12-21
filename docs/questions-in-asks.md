@@ -25,3 +25,12 @@ session had done the same.
   fixtures only; a `--plugin-dir` run with and without it is still owed.
 - **A quoted line in an answer is the agent's own words.** `> …` lines are
   skipped, so a user quoting the ask's text back is not read as asking it.
+- **Only typed text is read: the "Other" text and a note.** An option label is
+  stripped from an answer (a multi-select joins several with ", "), and any JSON
+  answer is a payload. An oraphin judgment round answers with
+  `{"round":[{case, answer}]}`, its cases the agent's own lines; read whole, it
+  had an agent told to answer "Which card were you on when it froze?", a case
+  the user had only judged (oraphin chat de0a9fc70cb1b5b7, 2026-12-21). From a
+  round only the note after each case's label counts, and the
+  `(recommended)` mark, which a round moves between labels, is ignored.
+  `test/fixtures/judgment-round-result.json` is that result.

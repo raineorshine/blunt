@@ -1,0 +1,26 @@
+{
+  "questions": [
+    {
+      "question": "Original: Nothing is changed yet. \"Dim it\" could mean the colour or the opacity, and the two look different on the dark palette.\nRewrite: \"Dim it\" could mean the colour or the opacity, and the two look different on the dark palette.",
+      "header": "Negative",
+      "options": [
+        {
+          "label": "Rewrite",
+          "description": "The line breaks the rule, so the formatter rewrites it."
+        },
+        {
+          "label": "Leave it (recommended)",
+          "description": "The line follows the rule, so the formatter leaves it as written."
+        },
+        {
+          "label": "Indeterminate",
+          "description": "No one could decide this case from what is shown."
+        }
+      ],
+      "multiSelect": false
+    }
+  ],
+  "answers": {
+    "Original: Nothing is changed yet. \"Dim it\" could mean the colour or the opacity, and the two look different on the dark palette.\nRewrite: \"Dim it\" could mean the colour or the opacity, and the two look different on the dark palette.": "{\"round\":[{\"case\":\"Original: Nothing is changed yet. \\\"Dim it\\\" could mean the colour or the opacity, and the two look different on the dark palette.\\nRewrite: \\\"Dim it\\\" could mean the colour or the opacity, and the two look different on the dark palette.\",\"answer\":\"Rewrite, The same rule applies. Do not state whether something has been built yet or not. Build status should be removed just like test status. Use the ask tool for open questions to the user.\"},{\"case\":\"Original: Before I build anything, one question. **The undo hold and the queue both claim the same key.**\\nRewrite: **The undo hold and the queue both claim the same key.**\",\"answer\":\"Rewrite, The line is insubstantial. It merely sets up the question. The mere presence of the question already speaks for itself. You don’t need to set it up. This is not an essay. This is a user interface designed for decision-making.\"},{\"case\":\"Original: I've kept the code as it was. **The two menus share one component, so changing one changes both.**\\nRewrite: **The two menus share one component, so changing one changes both.**\",\"answer\":\"Rewrite (recommended)\"},{\"case\":\"Original: I couldn't reproduce the freeze on the demo, so I haven't changed anything. Which card were you on when it froze?\\nRewrite: Which card were you on when it froze?\",\"answer\":\"Rewrite (recommended)\"},{\"case\":\"Original: I haven't looked at the logs yet; first, which day did it happen?\\nRewrite: Which day did it happen?\",\"answer\":\"Rewrite (recommended)\"},{\"case\":\"Original: I wrote the rule but didn't add the check, because the check would flag 40 existing files. Should the check start with those exempted?\\nRewrite: The check would flag 40 existing files. Should the check start with those exempted?\",\"answer\":\"Rewrite (recommended)\"},{\"case\":\"Original: I paused here so you can decide. The card popup and the deck row draw the title at different sizes, and matching them changes one of the two.\\nRewrite: The card popup and the deck row draw the title at different sizes, and matching them changes one of the two.\",\"answer\":\"Rewrite (recommended)\"}]}"
+  }
+}
